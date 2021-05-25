@@ -1,25 +1,25 @@
 _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0._
 
-1. Install development packages:
+## Install development packages:
 
-```sudo apt install g++ g++-mingw-w64-i686 autoconf automake make patch unzip autopoint gettext libtool flex bison p7zip-full git wget ```
+    sudo apt install g++ g++-mingw-w64-i686 autoconf automake make patch unzip autopoint gettext libtool flex bison p7zip-full git wget
 
-2. Set environment variables:
+## Set environment variables:
 
     export BUILDDIR=$HOME/amule-build
     export TARGET=i686-w64-mingw32
 
-3. Create working directories:
+## Create working directories:
 
     mkdir -p $BUILDDIR
     mkdir -p $BUILDDIR/tmp
     mkdir -p $BUILDDIR/pkg
 
-4. Build Zlib
+## Build Zlib
 
-`cd $BUILDDIR`
-`wget http://www.zlib.net/zlib-1.2.11.tar.gz`
-`tar -xf zlib-1.2.11.tar.gz`
-`cd zlib-1.2.11/`
-`CC=$TARGET-gcc AR="$TARGET-ar" RANLIB=$TARGET-ranlib ./configure --prefix=$BUILDDIR/tmp/zlib --static`
-`make install`
+    cd $BUILDDIR
+    wget http://www.zlib.net/zlib-1.2.11.tar.gz
+    tar -xf zlib-1.2.11.tar.gz
+    cd zlib-1.2.11/
+    CC=$TARGET-gcc AR="$TARGET-ar" RANLIB=$TARGET-ranlib ./configure --prefix=$BUILDDIR/tmp/zlib --static
+    make install
