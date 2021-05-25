@@ -31,7 +31,7 @@ _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0._
     mkdir cryptopp
     cd cryptopp
     7z x ../cryptopp610.zip
-    wget https://downloads.freehamster.org/cryptopp.patch
+    wget https://raw.githubusercontent.com/minnyres/amule-win32/main/cryptopp.patch
     patch -p0 <  cryptopp.patch
     CXX=$TARGET-g++ RANLIB=$TARGET-ranlib AR=$TARGET-ar LDLIBS=-lws2_32 make static -f GNUmakefile
     PREFIX=$BUILDDIR/tmp/cryptopp make -f GNUmakefile install
