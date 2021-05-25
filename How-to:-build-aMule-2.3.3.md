@@ -2,7 +2,7 @@ _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0._
 
 1. Install development packages:
 
-    `sudo apt install g++ g++-mingw-w64-i686 autoconf automake make patch unzip autopoint gettext libtool flex bison p7zip-full git wget `
+```sudo apt install g++ g++-mingw-w64-i686 autoconf automake make patch unzip autopoint gettext libtool flex bison p7zip-full git wget ```
 
 2. Set environment variables:
 
