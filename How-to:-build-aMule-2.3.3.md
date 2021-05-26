@@ -1,4 +1,4 @@
-_Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0._
+_Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0. UPnP support is disabled due to cross compiling._
 
 ## Install development packages
 
