@@ -51,7 +51,7 @@ _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0._
     wget http://ftp.gnu.org/pub/gnu/gettext/gettext-0.18.3.2.tar.gz
     tar -xf gettext-0.18.3.2.tar.gz
     cd gettext-0.18.3.2
-    ./configure --host=$TARGET --prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --enable-shared=no --enable-static=yes --enable-threads=posix
+    ./configure --host=$TARGET --prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --enable-shared=no --enable-static=yes
     make install
 
 # Build wxwidgets
