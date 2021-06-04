@@ -104,3 +104,14 @@ aMule is installed to `$BUILDDIR/pkg`
     ./configure CPPFLAGS="-I$BUILDDIR/tmp/zlib/include -I$BUILDDIR/tmp/libpng/include" LDFLAGS="-L$BUILDDIR/tmp/zlib/lib -L$BUILDDIR/tmp/libpng/lib"  --prefix=$BUILDDIR/pkg --host=$TARGET --enable-amule-daemon --enable-webserver --enable-amulecmd --enable-amule-gui --enable-cas --enable-wxcas --enable-alc --enable-alcc --enable-fileview --enable-static --enable-geoip --disable-debug --enable-optimize --enable-mmap --with-zlib=$BUILDDIR/tmp/zlib  --with-wx-prefix=$BUILDDIR/tmp/wxwidgets --with-wx-config=$BUILDDIR/tmp/wxwidgets/bin/wx-config --with-crypto-prefix=$BUILDDIR/tmp/cryptopp --with-libintl-prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --with-geoip-static -with-geoip-lib=$BUILDDIR/tmp/geoip/lib --with-geoip-headers=$BUILDDIR/tmp/geoip/include  --with-libpng-prefix=$BUILDDIR/tmp/libpng --with-libpng-config=$BUILDDIR/tmp/libpng/bin/libpng-config
     make install
     $TARGET-strip $BUILDDIR/pkg/bin/*
+
+# Make a package with 7-Zip
+
+    cd $BUILDDIR
+    mkdir amule-2.3.3
+    cp pkg/bin/*.exe amule-2.3.3
+    cp -r pkg/share/locale/ amule-2.3.3
+    cp -r pkg/share/amule/* amule-2.3.3
+    mkdir amule-2.3.3/docs
+    cp pkg/share/doc/amule/* amule-2.3.3/docs
+    7z a amule-2.3.3-win32.7z amule-2.3.3
