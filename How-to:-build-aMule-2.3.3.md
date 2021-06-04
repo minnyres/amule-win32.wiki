@@ -105,7 +105,7 @@ aMule is installed to `$BUILDDIR/pkg`
     make install
     $TARGET-strip $BUILDDIR/pkg/bin/*
 
-# Make a package with 7-Zip
+# Archive with 7-Zip
 
     cd $BUILDDIR
     mkdir amule-2.3.3
