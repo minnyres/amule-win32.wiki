@@ -54,7 +54,7 @@ _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0. UPnP s
     ./configure --host=$TARGET --prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --enable-shared=no --enable-static=yes
     make install
 
-# Build wxwidgets
+## Build wxwidgets
 
 For wxWidgets-2.8.12
 
@@ -74,7 +74,7 @@ For wxWidgets-3.0.5
     ./configure CPPFLAGS="-I$BUILDDIR/tmp/zlib/include" LDFLAGS="-L$BUILDDIR/tmp/zlib/lib"  --host=$TARGET --prefix=$BUILDDIR/tmp/wxwidgets --with-zlib=sys --with-msw --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --disable-shared --disable-debug_flag
     make install
 
-# Build geoip
+## Build geoip
 
     cd $BUILDDIR
     git clone https://github.com/maxmind/geoip-api-c.git
@@ -83,7 +83,7 @@ For wxWidgets-3.0.5
     ./configure --host=$TARGET --prefix=$BUILDDIR/tmp/geoip --enable-shared=no
     make install
 
-# Build libpng
+## Build libpng
 
     cd $BUILDDIR
     wget https://download.sourceforge.net/libpng/libpng-1.6.37.tar.xz
@@ -93,7 +93,7 @@ For wxWidgets-3.0.5
     make install
     sed -i 's/libs="-lpng16"/libs="-lpng16 -lz"/g'  $BUILDDIR/tmp/libpng/bin/libpng-config
 
-# Build aMule
+## Build aMule
 
 aMule is installed to `$BUILDDIR/pkg`
 
@@ -105,7 +105,7 @@ aMule is installed to `$BUILDDIR/pkg`
     make install
     $TARGET-strip $BUILDDIR/pkg/bin/*
 
-# Archive with 7-Zip
+## Archive with 7-Zip
 
     cd $BUILDDIR
     mkdir amule-2.3.3
