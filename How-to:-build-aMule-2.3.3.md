@@ -1,6 +1,6 @@
 _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0. UPnP support is disabled due to cross compiling._
 
-# Install development packages
+## Install development packages
 
     sudo apt install g++ g++-mingw-w64-i686 autoconf automake make patch unzip autopoint gettext libtool flex bison p7zip-full git wget
 
@@ -93,7 +93,7 @@ For wxWidgets-3.0.5
     make install
     sed -i 's/libs="-lpng16"/libs="-lpng16 -lz"/g'  $BUILDDIR/tmp/libpng/bin/libpng-config
 
-## Build aMule - without Boost
+## Build aMule
 
 aMule is installed to `$BUILDDIR/pkg`
 
@@ -101,19 +101,16 @@ aMule is installed to `$BUILDDIR/pkg`
     wget http://prdownloads.sourceforge.net/amule/aMule-2.3.3.tar.xz
     tar -xf aMule-2.3.3.tar.xz
     cd aMule-2.3.3
+
+## To build without Boost
+
     ./configure CPPFLAGS="-I$BUILDDIR/tmp/zlib/include -I$BUILDDIR/tmp/libpng/include" LDFLAGS="-L$BUILDDIR/tmp/zlib/lib -L$BUILDDIR/tmp/libpng/lib"  --prefix=$BUILDDIR/pkg --host=$TARGET --enable-amule-daemon --enable-webserver --enable-amulecmd --enable-amule-gui --enable-cas --enable-wxcas --enable-alc --enable-alcc --enable-fileview --enable-static --enable-geoip --disable-debug --enable-optimize --enable-mmap --with-zlib=$BUILDDIR/tmp/zlib  --with-wx-prefix=$BUILDDIR/tmp/wxwidgets --with-wx-config=$BUILDDIR/tmp/wxwidgets/bin/wx-config --with-crypto-prefix=$BUILDDIR/tmp/cryptopp --with-libintl-prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --with-geoip-static -with-geoip-lib=$BUILDDIR/tmp/geoip/lib --with-geoip-headers=$BUILDDIR/tmp/geoip/include  --with-libpng-prefix=$BUILDDIR/tmp/libpng --with-libpng-config=$BUILDDIR/tmp/libpng/bin/libpng-config
     make install
     $TARGET-strip $BUILDDIR/pkg/bin/*
 
-## Build aMule - with Boost
+### To build with Boost
 
-aMule is installed to `$BUILDDIR/pkg`
-
-    cd $BUILDDIR
-    wget http://prdownloads.sourceforge.net/amule/aMule-2.3.3.tar.xz
-    tar -xf aMule-2.3.3.tar.xz
-    cd aMule-2.3.3
-    wget https://downloads.freehamster.org/amule.patch
+    wget https://raw.githubusercontent.com/minnyres/amule-win32/main/amule.patch
     patch -p0 <  amule.patch    
     ./configure CPPFLAGS="-I$BUILDDIR/tmp/zlib/include -I$BUILDDIR/tmp/libpng/include" LDFLAGS="-L$BUILDDIR/tmp/zlib/lib -L$BUILDDIR/tmp/libpng/lib"  --prefix=$BUILDDIR/pkg --host=$TARGET --enable-amule-daemon --enable-webserver --enable-amulecmd --enable-amule-gui --enable-cas --enable-wxcas --enable-alc --enable-alcc --enable-fileview --enable-static --enable-geoip --disable-debug --enable-optimize --enable-mmap --with-zlib=$BUILDDIR/tmp/zlib  --with-wx-prefix=$BUILDDIR/tmp/wxwidgets --with-wx-config=$BUILDDIR/tmp/wxwidgets/bin/wx-config --with-crypto-prefix=$BUILDDIR/tmp/cryptopp --with-libintl-prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --with-geoip-static -with-geoip-lib=$BUILDDIR/tmp/geoip/lib --with-geoip-headers=$BUILDDIR/tmp/geoip/include  --with-libpng-prefix=$BUILDDIR/tmp/libpng --with-libpng-config=$BUILDDIR/tmp/libpng/bin/libpng-config --enable-static-boost --with-boost=$BUILDDIR/tmp/boost 
     make install BOOST_SYSTEM_LIBS="$BUILDDIR/tmp/boost/lib/libboost_system.a -lws2_32"
