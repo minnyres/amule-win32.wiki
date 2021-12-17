@@ -56,7 +56,7 @@ _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0. UPnP s
 
 ## Build Boost
 
-Download and extract:
+Download and extract
 
     cd $BUILDDIR
     wget https://boostorg.jfrog.io/artifactory/main/release/1.78.0/source/boost_1_78_0.7z
