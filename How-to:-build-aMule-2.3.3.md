@@ -51,8 +51,30 @@ _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0. UPnP s
     wget http://ftp.gnu.org/pub/gnu/gettext/gettext-0.18.3.2.tar.gz
     tar -xf gettext-0.18.3.2.tar.gz
     cd gettext-0.18.3.2
-    ./configure --host=$TARGET --prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --enable-shared=no --enable-static=yes
+    ./configure --host=$TARGET --prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --enable-shared=no --enable-static=yes --enable-threads=posix
     make install
+
+## Build Boost
+
+Download and extract:
+
+    cd $BUILDDIR
+    wget https://boostorg.jfrog.io/artifactory/main/release/1.78.0/source/boost_1_78_0.7z
+    7z x boost_1_78_0.7z
+    cd boost_1_78_0/
+  
+Build Boost.Build
+  
+    cd tools/build/
+    ./bootstrap.sh
+    ./b2 install --prefix=$BUILDDIR/tmp/boost.build
+
+Build Boost
+
+    export PATH=$PATH:$BUILDDIR/tmp/boost.build/bin
+    cd $BUILDDIR/boost_1_78_0/
+    echo "using gcc : mingw : $TARGET-g++ ;"  > user-config.jam
+    b2 --user-config=./user-config.jam --build-dir=$PWD/build-boost --prefix=$BUILDDIR/tmp/boost link=static runtime-link=static toolset=gcc-mingw target-os=windows variant=release threading=multi  address-model=32 install
 
 ## Build wxwidgets
 
@@ -102,13 +124,13 @@ aMule is installed to `$BUILDDIR/pkg`
     tar -xf aMule-2.3.3.tar.xz
     cd aMule-2.3.3
 
-## To build without Boost
+## To compile without Boost
 
     ./configure CPPFLAGS="-I$BUILDDIR/tmp/zlib/include -I$BUILDDIR/tmp/libpng/include" LDFLAGS="-L$BUILDDIR/tmp/zlib/lib -L$BUILDDIR/tmp/libpng/lib"  --prefix=$BUILDDIR/pkg --host=$TARGET --enable-amule-daemon --enable-webserver --enable-amulecmd --enable-amule-gui --enable-cas --enable-wxcas --enable-alc --enable-alcc --enable-fileview --enable-static --enable-geoip --disable-debug --enable-optimize --enable-mmap --with-zlib=$BUILDDIR/tmp/zlib  --with-wx-prefix=$BUILDDIR/tmp/wxwidgets --with-wx-config=$BUILDDIR/tmp/wxwidgets/bin/wx-config --with-crypto-prefix=$BUILDDIR/tmp/cryptopp --with-libintl-prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --with-geoip-static -with-geoip-lib=$BUILDDIR/tmp/geoip/lib --with-geoip-headers=$BUILDDIR/tmp/geoip/include  --with-libpng-prefix=$BUILDDIR/tmp/libpng --with-libpng-config=$BUILDDIR/tmp/libpng/bin/libpng-config
     make install
     $TARGET-strip $BUILDDIR/pkg/bin/*
 
-### To build with Boost
+### To compile with Boost
 
     wget https://raw.githubusercontent.com/minnyres/amule-win32/main/amule.patch
     patch -p0 <  amule.patch    
