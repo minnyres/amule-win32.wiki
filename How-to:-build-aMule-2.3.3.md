@@ -62,7 +62,7 @@ For wxWidgets-2.8.12
     wget http://prdownloads.sourceforge.net/wxwindows/wxWidgets-2.8.12.tar.bz2
     tar -xf wxWidgets-2.8.12.tar.bz2
     cd wxWidgets-2.8.12
-    ./configure --host=$TARGET --prefix=$BUILDDIR/tmp/wxwidgets --with-msw --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --disable-shared --disable-debug_flag --enable-unicode
+    ./configure CPPFLAGS="-I$BUILDDIR/tmp/zlib/include" LDFLAGS="-L$BUILDDIR/tmp/zlib/lib"  --host=$TARGET --prefix=$BUILDDIR/tmp/wxwidgets --with-zlib=sys --with-msw --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --disable-shared --disable-debug_flag --enable-unicode
     make install
 
 For wxWidgets-3.0.5
@@ -71,7 +71,7 @@ For wxWidgets-3.0.5
     wget https://github.com/wxWidgets/wxWidgets/releases/download/v3.0.5/wxWidgets-3.0.5.tar.bz2
     tar -xf wxWidgets-3.0.5.tar.bz2
     cd wxWidgets-3.0.5
-    ./configure --host=$TARGET --prefix=$BUILDDIR/tmp/wxwidgets --with-msw --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --disable-shared --disable-debug_flag 
+    ./configure CPPFLAGS="-I$BUILDDIR/tmp/zlib/include" LDFLAGS="-L$BUILDDIR/tmp/zlib/lib"  --host=$TARGET --prefix=$BUILDDIR/tmp/wxwidgets --with-zlib=sys --with-msw --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --disable-shared --disable-debug_flag
     make install
 
 ## Build geoip
