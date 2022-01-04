@@ -141,10 +141,10 @@ aMule is installed to `$BUILDDIR/pkg`
 ## Archive with 7-Zip
 
     cd $BUILDDIR
-    mkdir amule-2.3.3
-    cp pkg/bin/*.exe amule-2.3.3
-    cp -r pkg/share/locale/ amule-2.3.3
-    cp -r pkg/share/amule/* amule-2.3.3
-    mkdir amule-2.3.3/docs
-    cp pkg/share/doc/amule/* amule-2.3.3/docs
-    7z a amule-2.3.3-win32.7z amule-2.3.3
+    mkdir amule
+    cp pkg/bin/*.exe amule
+    cp -r pkg/share/locale/ amule
+    cp -r pkg/share/amule/* amule
+    mkdir amule/docs
+    cp pkg/share/doc/amule/* amule/docs
+    7z a amule-2.3.3-win32.7z amule
