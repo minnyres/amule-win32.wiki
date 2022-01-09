@@ -31,8 +31,8 @@ _Note: This guide is tested under Debian buster with Mingw-w64 GCC 8.3.0. UPnP s
     mkdir cryptopp
     cd cryptopp
     7z x ../cryptopp610.zip
-    wget https://raw.githubusercontent.com/minnyres/amule-win32/main/cryptopp.patch
-    patch -p0 <  cryptopp.patch
+    wget https://raw.githubusercontent.com/minnyres/amule-win32/main/patches/cryptopp-fix-makefile.patch
+    patch -p0 <  cryptopp-fix-makefile.patch
     CXX=$TARGET-g++ RANLIB=$TARGET-ranlib AR=$TARGET-ar LDLIBS=-lws2_32 make static -f GNUmakefile
     PREFIX=$BUILDDIR/tmp/cryptopp make -f GNUmakefile install
 
@@ -132,8 +132,8 @@ aMule is installed to `$BUILDDIR/pkg`
 
 ### To compile with Boost
 
-    wget https://raw.githubusercontent.com/minnyres/amule-win32/main/amule.patch
-    patch -p0 <  amule.patch    
+    wget https://raw.githubusercontent.com/minnyres/amule-win32/main/patches/amule-fix-asio.patch
+    patch -p0 <  amule-fix-asio.patch
     ./configure CPPFLAGS="-I$BUILDDIR/tmp/zlib/include -I$BUILDDIR/tmp/libpng/include" LDFLAGS="-L$BUILDDIR/tmp/zlib/lib -L$BUILDDIR/tmp/libpng/lib"  --prefix=$BUILDDIR/pkg --host=$TARGET --enable-amule-daemon --enable-webserver --enable-amulecmd --enable-amule-gui --enable-cas --enable-wxcas --enable-alc --enable-alcc --enable-fileview --enable-static --enable-geoip --disable-debug --enable-optimize --enable-mmap --with-zlib=$BUILDDIR/tmp/zlib  --with-wx-prefix=$BUILDDIR/tmp/wxwidgets --with-wx-config=$BUILDDIR/tmp/wxwidgets/bin/wx-config --with-crypto-prefix=$BUILDDIR/tmp/cryptopp --with-libintl-prefix=$BUILDDIR/tmp/gettext --with-libiconv-prefix=$BUILDDIR/tmp/libiconv --with-geoip-static -with-geoip-lib=$BUILDDIR/tmp/geoip/lib --with-geoip-headers=$BUILDDIR/tmp/geoip/include  --with-libpng-prefix=$BUILDDIR/tmp/libpng --with-libpng-config=$BUILDDIR/tmp/libpng/bin/libpng-config --enable-static-boost --with-boost=$BUILDDIR/tmp/boost 
     make install BOOST_SYSTEM_LIBS="$BUILDDIR/tmp/boost/lib/libboost_system.a -lws2_32"
     $TARGET-strip $BUILDDIR/pkg/bin/*
